@@ -1,0 +1,167 @@
+1. Student Grade Tracker (Java)
+import java.util.Scanner;
+
+public class StudentGradeTracker {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+
+        int[] marks = new int[n];
+
+        int sum = 0;
+        int highest = 0;
+        int lowest = 100;
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter marks of student " + (i + 1) + ": ");
+            marks[i] = sc.nextInt();
+
+            sum += marks[i];
+
+            if (marks[i] > highest) {
+                highest = marks[i];
+            }
+
+            if (marks[i] < lowest) {
+                lowest = marks[i];
+            }
+        }
+
+        double average = (double) sum / n;
+
+        System.out.println("\n----- Result -----");
+        System.out.println("Average Marks: " + average);
+        System.out.println("Highest Marks: " + highest);
+        System.out.println("Lowest Marks: " + lowest);
+
+        sc.close();
+    }
+}
+
+
+
+2. AI Chatbot (Java)
+import java.util.Scanner;
+
+public class ChatBot {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        String message;
+
+        System.out.println("===== Simple AI ChatBot =====");
+        System.out.println("Type 'bye' to exit.\n");
+
+        while (true) {
+
+            System.out.print("You: ");
+            message = sc.nextLine().toLowerCase();
+
+            if (message.equals("hello")) {
+                System.out.println("Bot: Hi there!");
+            }
+            else if (message.equals("how are you")) {
+                System.out.println("Bot: I am fine. Thank you!");
+            }
+            else if (message.equals("what is your name")) {
+                System.out.println("Bot: I am Java ChatBot.");
+            }
+            else if (message.equals("bye")) {
+                System.out.println("Bot: Goodbye!");
+                break;
+            }
+            else {
+                System.out.println("Bot: Sorry, I don't understand.");
+            }
+        }
+
+        sc.close();
+    }
+}
+
+
+3. Hotel Reservation System (Java)
+import java.util.Scanner;
+
+class HotelRoom {
+
+    int roomNumber;
+    boolean isBooked;
+
+    HotelRoom(int roomNumber) {
+        this.roomNumber = roomNumber;
+        this.isBooked = false;
+    }
+}
+
+public class HotelReservationSystem {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        HotelRoom[] rooms = new HotelRoom[5];
+
+        for (int i = 0; i < rooms.length; i++) {
+            rooms[i] = new HotelRoom(i + 1);
+        }
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Hotel Reservation System =====");
+            System.out.println("1. View Rooms");
+            System.out.println("2. Book Room");
+            System.out.println("3. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.println("\nRoom Status:");
+                    for (HotelRoom room : rooms) {
+
+                        if (room.isBooked) {
+                            System.out.println("Room " + room.roomNumber + " is Booked");
+                        } else {
+                            System.out.println("Room " + room.roomNumber + " is Available");
+                        }
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Enter room number to book: ");
+                    int roomNo = sc.nextInt();
+
+                    if (roomNo >= 1 && roomNo <= rooms.length) {
+
+                        if (!rooms[roomNo - 1].isBooked) {
+                            rooms[roomNo - 1].isBooked = true;
+                            System.out.println("Room booked successfully!");
+                        } else {
+                            System.out.println("Room already booked.");
+                        }
+
+                    } else {
+                        System.out.println("Invalid room number.");
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice.");
+            }
+
+        } while (choice != 3);
+
+        sc.close();
+    }
+}
